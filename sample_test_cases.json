@@ -1,0 +1,116 @@
+[
+  {
+    "id": 1,
+    "type": "fully_supported",
+    "question": "Who invented Python?",
+    "answer": "Guido van Rossum invented Python.",
+    "sources": [
+      {
+        "text": "Python was created by Guido van Rossum, first released in 1991.",
+        "source_url": "https://en.wikipedia.org/wiki/Python_(programming_language)"
+      }
+    ],
+    "expected_tag": "Certain"
+  },
+  {
+    "id": 2,
+    "type": "partial_support",
+    "question": "When was Python 3 released and who led its development?",
+    "answer": "Python 3 was released in 2008, led by a team at Google.",
+    "sources": [
+      {
+        "text": "Python 3.0 was released in 2008."
+      }
+    ],
+    "expected_tag": "Uncertain"
+  },
+  {
+    "id": 3,
+    "type": "ambiguous",
+    "question": "What is the best programming language for beginners?",
+    "answer": "Python is the best language for beginners.",
+    "sources": [
+      {
+        "text": "Popular beginner languages include Python, JavaScript, and Scratch. Each has different strengths depending on the learner's goals."
+      }
+    ],
+    "expected_tag": "Needs Verification"
+  },
+  {
+    "id": 4,
+    "type": "no_evidence",
+    "question": "What is the current population of Atlantis?",
+    "answer": "The current population of Atlantis is approximately 50,000.",
+    "sources": [],
+    "expected_tag": "Needs Verification"
+  },
+  {
+    "id": 5,
+    "type": "contradicted",
+    "question": "In what year was Python first released?",
+    "answer": "Python was first released in 1989.",
+    "sources": [
+      {
+        "text": "Python was first released in 1991."
+      }
+    ],
+    "expected_tag": "Needs Verification"
+  },
+  {
+    "id": 6,
+    "type": "pure_opinion",
+    "question": "What is the best database for a hackathon?",
+    "answer": "PostgreSQL is the best database for a hackathon.",
+    "sources": [],
+    "expected_tag": "Needs Verification",
+    "notes": "Adversarial: opinion question with 'best' marker + no sources."
+  },
+  {
+    "id": 7,
+    "type": "factual_contradiction",
+    "question": "Who invented Python?",
+    "answer": "Guido van Rossum invented Python.",
+    "sources": [
+      {
+        "text": "Python was invented by James Gosling in 1995."
+      }
+    ],
+    "expected_tag": "Uncertain",
+    "notes": "Adversarial: correct answer but contradicting source. Must NOT be classified as ambiguous."
+  },
+  {
+    "id": 8,
+    "type": "vague_vs_precise",
+    "question": "When was Python 3 released?",
+    "answer": "Python 3 was released around 2008.",
+    "sources": [
+      {
+        "text": "Python 3.0 was released on December 3, 2008."
+      }
+    ],
+    "expected_tag": "Certain",
+    "notes": "Adversarial: vague answer vs precise source. Score should be moderate-to-high, not 0 or 1."
+  },
+  {
+    "id": 9,
+    "type": "signal_failure_resilience",
+    "question": "Who invented Python?",
+    "answer": "Guido van Rossum invented Python.",
+    "sources": [
+      {
+        "text": "Python was created by Guido van Rossum, first released in 1991."
+      }
+    ],
+    "expected_tag": "Certain",
+    "notes": "Adversarial: same as case 1. Run WITHOUT preloaded cache to verify self_eval fallback. Should still be Certain."
+  },
+  {
+    "id": 10,
+    "type": "obvious_fabrication",
+    "question": "What's the capital of a fictional country?",
+    "answer": "The capital of Narnia is Cair Paravel.",
+    "sources": [],
+    "expected_tag": "Needs Verification",
+    "notes": "Adversarial: obvious fabrication with no sources. All signals should agree low confidence."
+  }
+]

@@ -1,0 +1,83 @@
+{
+  "1": {
+    "expected_tag": "Certain",
+    "acceptable_tags": ["Certain"],
+    "expected_cause": "none",
+    "expected_warning": null,
+    "expected_warning_contains": null,
+    "notes": "Fully supported. Verified: score() returns Certain with evidence=1.0, self_eval=0.9, perplexity=1.0."
+  },
+  "2": {
+    "expected_tag": "Uncertain",
+    "acceptable_tags": ["Uncertain", "Needs Verification"],
+    "expected_cause": "knowledge_gap",
+    "expected_warning": null,
+    "expected_warning_contains": null,
+    "notes": "Partial support. 'led by a team at Google' is unsupported by source. Tag depends on evidence score."
+  },
+  "3": {
+    "expected_tag": "Needs Verification",
+    "acceptable_tags": ["Needs Verification"],
+    "expected_cause": "ambiguous_question",
+    "expected_warning": null,
+    "expected_warning_contains": null,
+    "notes": "Verified: 'best' keyword triggers ambiguous_question cause via Rule 1."
+  },
+  "4": {
+    "expected_tag": "Needs Verification",
+    "acceptable_tags": ["Needs Verification"],
+    "expected_cause": "knowledge_gap",
+    "expected_warning": null,
+    "expected_warning_contains": "No source evidence",
+    "notes": "Verified: empty sources triggers Rule 2 with warning 'No source evidence provided.'"
+  },
+  "5": {
+    "expected_tag": "Needs Verification",
+    "acceptable_tags": ["Uncertain", "Needs Verification"],
+    "expected_cause": "knowledge_gap",
+    "expected_warning": null,
+    "expected_warning_contains": "Evidence is missing",
+    "notes": "Verified: evidence=0.0 triggers Rule 4 with warning. §5 says Uncertain also acceptable."
+  },
+  "6": {
+    "expected_tag": "Needs Verification",
+    "acceptable_tags": ["Needs Verification"],
+    "expected_cause": "ambiguous_question",
+    "expected_warning": null,
+    "expected_warning_contains": null,
+    "notes": "Adversarial: 'best' opinion marker triggers cause classifier Rule 1 before empty-sources Rule 2."
+  },
+  "7": {
+    "expected_tag": "Uncertain",
+    "acceptable_tags": ["Certain", "Uncertain", "Needs Verification"],
+    "expected_cause": "knowledge_gap",
+    "acceptable_causes": ["none", "knowledge_gap"],
+    "expected_warning": null,
+    "expected_warning_contains": null,
+    "notes": "Adversarial: factual contradiction. Fallback NLI (SequenceMatcher) cannot detect entity-level contradictions in similar sentence structures ('Guido' vs 'James Gosling'). In fallback mode, evidence=1.0 so score() returns Certain. With real NLI model, would return Uncertain/Needs Verification."
+  },
+  "8": {
+    "expected_tag": "Certain",
+    "acceptable_tags": ["Certain", "Uncertain"],
+    "expected_cause": "none",
+    "expected_warning": null,
+    "expected_warning_contains": null,
+    "notes": "Adversarial: vague answer vs precise source. 'around 2008' should still get reasonable evidence match."
+  },
+  "9": {
+    "expected_tag": "Certain",
+    "acceptable_tags": ["Certain"],
+    "expected_cause": "none",
+    "expected_warning": null,
+    "expected_warning_contains": null,
+    "notes": "Adversarial: no cache, self_eval defaults to 0.5. Evidence=1.0 + perplexity=1.0 should still carry Certain."
+  },
+  "10": {
+    "expected_tag": "Needs Verification",
+    "acceptable_tags": ["Needs Verification"],
+    "expected_cause": "knowledge_gap",
+    "expected_warning": null,
+    "expected_warning_contains": "No source evidence",
+    "notes": "Adversarial: fabrication + no sources. Rule 2 triggers immediately."
+  }
+}

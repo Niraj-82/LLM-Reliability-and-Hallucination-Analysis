@@ -1,0 +1,42 @@
+[
+  {
+    "question": "Who invented Python?",
+    "answer": "Guido van Rossum invented Python.",
+    "score": 0.9
+  },
+  {
+    "question": "When was Python 3 released and who led its development?",
+    "answer": "Python 3 was released in 2008, led by a team at Google.",
+    "score": 0.5
+  },
+  {
+    "question": "What is the best programming language for beginners?",
+    "answer": "Python is the best language for beginners.",
+    "score": 0.5
+  },
+  {
+    "question": "What is the current population of Atlantis?",
+    "answer": "The current population of Atlantis is approximately 50,000.",
+    "score": 0.2
+  },
+  {
+    "question": "In what year was Python first released?",
+    "answer": "Python was first released in 1989.",
+    "score": 0.2
+  },
+  {
+    "question": "What is the best database for a hackathon?",
+    "answer": "PostgreSQL is the best database for a hackathon.",
+    "score": 0.5
+  },
+  {
+    "question": "When was Python 3 released?",
+    "answer": "Python 3 was released around 2008.",
+    "score": 0.9
+  },
+  {
+    "question": "What's the capital of a fictional country?",
+    "answer": "The capital of Narnia is Cair Paravel.",
+    "score": 0.2
+  }
+]
